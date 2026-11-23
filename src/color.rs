@@ -62,7 +62,7 @@ impl Rgb {
         let ll = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
         let a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
         let bb = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
-        (ll, a.hypot(bb), bb.atan2(a).to_degrees())
+        (ll, a.hypot(bb), (bb as f64).atan2(a as f64).to_degrees() as f32)
     }
 
     pub fn scale(self, f: f32) -> Rgb {

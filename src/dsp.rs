@@ -121,7 +121,7 @@ impl Scale {
             Scale::Linear => a,
             Scale::Sqrt => a.sqrt(),
             // 60 dB of range
-            Scale::Log => ((20.0 * a.max(1e-9).log10() + 60.0) / 60.0).max(0.0),
+            Scale::Log => ((20.0 * (a.max(1e-9) as f64).log10() as f32 + 60.0) / 60.0).max(0.0),
         }
     }
 }
